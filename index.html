@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halcyon Optics – See beyond human limits</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080d13;--steel:#111a24;--copper:#ff8a3d;--cyan:#5ce1e6;--skin:#f0c4a8;--text:#e8edf2;--muted:#8fa3b5;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Chakra Petch","Arial Narrow",sans-serif;line-height:1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.25rem clamp(1rem,5vw,4rem);backdrop-filter:blur(8px)}
+.logo{font:700 1.2rem "Chakra Petch",sans-serif;text-decoration:none;letter-spacing:.06em;display:flex;align-items:center;gap:.6rem}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 2s infinite}
+nav a{margin-left:1.6rem;text-decoration:none;color:var(--muted);transition:color .2s}
+nav a:hover{color:var(--cyan)}
+.hero{min-height:calc(100vh - 70px);display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center;max-width:1280px;margin:auto;padding:2rem clamp(1rem,5vw,4rem)}
+.glitch{position:relative;font-size:clamp(2.8rem,7.5vw,6.2rem);font-weight:700;max-width:9ch;background:linear-gradient(100deg,#fff 30%,var(--cyan) 60%,var(--copper));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 6s ease-in-out infinite alternate}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;clip-path:inset(0 0 100% 0)}
+.glitch::before{color:var(--cyan);-webkit-text-fill-color:var(--cyan);animation:g1 5s infinite}
+.glitch::after{color:var(--copper);-webkit-text-fill-color:var(--copper);animation:g2 5s infinite .15s}
+.lede{max-width:44ch;color:var(--muted);margin:1.5rem 0 2rem}
+.btn{display:inline-block;background:var(--cyan);color:#06222a;font:700 1rem "Chakra Petch",sans-serif;padding:.95rem 1.7rem;text-decoration:none;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));transition:background .2s,transform .2s}
+.btn:hover{background:#fff;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--copper);clip-path:none;margin-left:.75rem}
+.btn.ghost:hover{background:var(--copper);color:#1a0d03}
+.term{margin-top:2.2rem;font:500 .95rem/1.8 "Chakra Petch",monospace;color:var(--cyan);min-height:5.5rem}
+.term::after{content:"▌";animation:blink 1s steps(1) infinite}
+.stage{position:relative;aspect-ratio:3/2;width:100%}
+.stage::before,.stage::after{content:"";position:absolute;width:44px;height:44px;border:2px solid var(--copper);transition:transform .4s}
+.stage::before{top:-8px;left:-8px;border-right:0;border-bottom:0}
+.stage::after{bottom:-8px;right:-8px;border-left:0;border-top:0}
+.stage:hover::before{transform:translate(-8px,-8px)}.stage:hover::after{transform:translate(8px,8px)}
+.stage svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 40px rgba(92,225,230,.25))}
+.ring{transform-box:fill-box;transform-origin:center}
+.r1{animation:spin 24s linear infinite}.r2{animation:spin 14s linear infinite reverse}.r3{animation:spin 6s linear infinite}
+.pupil{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.scan{animation:scan 3.2s ease-in-out infinite}
+.lid{transition:transform 1.4s cubic-bezier(.7,0,.2,1) .5s}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2s ease forwards .2s}
+.open .lid.t{transform:translateY(-230px)}.open .lid.b{transform:translateY(230px)}
+.tick{position:absolute;color:var(--cyan);font:500 .75rem "Chakra Petch",monospace;background:rgba(8,13,19,.8);padding:.15rem .5rem;border:1px solid rgba(92,225,230,.4)}
+.t1{top:6%;right:4%}.t2{bottom:6%;left:4%}
+.marq{overflow:hidden;border-block:1px solid #26354a;background:rgba(17,26,36,.85);padding:1rem 0;white-space:nowrap}
+.marq div{display:inline-block;animation:marq 28s linear infinite;font:700 1.3rem "Chakra Petch",sans-serif;color:var(--muted)}
+.marq b{color:var(--copper);margin:0 1.5rem}
+.band{padding:6rem clamp(1rem,5vw,4rem);background:rgba(8,13,19,.88)}
+.wrap{max-width:1180px;margin:auto}
+h2{font-size:clamp(2.1rem,5vw,3.6rem);max-width:15ch}
+.aug{margin-top:3.5rem}
+.row{position:relative;display:grid;grid-template-columns:1.4fr 2fr 1.2fr;gap:1.5rem;align-items:center;padding:2rem 1rem;border-top:1px solid #26354a;overflow:hidden;transition:background .3s}
+.row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--copper);transform:scaleY(0);transform-origin:top;transition:transform .4s}
+.row:hover{background:rgba(92,225,230,.06)}.row:hover::before{transform:scaleY(1)}
+.row h3{font-size:1.7rem;color:var(--skin)}
+.row p{margin:0;color:var(--muted)}
+.num{font:700 clamp(1.8rem,4vw,2.8rem) "Chakra Petch",sans-serif;color:var(--cyan);text-align:right;text-shadow:0 0 20px rgba(92,225,230,.4)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.cta{text-align:center;padding:7rem 1rem}
+.cta h2{margin:auto}
+.cta p{color:var(--muted);margin:1.2rem auto 2.2rem;max-width:42ch}
+.cta .btn{font-size:1.15rem;padding:1.1rem 2.2rem;animation:ring 2.2s infinite}
+footer{padding:2rem clamp(1rem,5vw,4rem);color:var(--muted);border-top:1px solid #26354a;font-size:.9rem;background:var(--bg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.55;transform:scale(.9)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes scan{0%,100%{transform:translateY(-70px)}50%{transform:translateY(70px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes sheen{to{background-position:100% 0}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(92,225,230,.6)}100%{box-shadow:0 0 0 28px rgba(92,225,230,0)}}
+@keyframes g1{0%,90%,100%{clip-path:inset(0 0 100% 0);transform:none}92%{clip-path:inset(15% 0 55% 0);transform:translate(-6px)}95%{clip-path:inset(65% 0 8% 0);transform:translate(5px)}}
+@keyframes g2{0%,91%,100%{clip-path:inset(0 0 100% 0);transform:none}93%{clip-path:inset(50% 0 25% 0);transform:translate(6px)}96%{clip-path:inset(5% 0 75% 0);transform:translate(-5px)}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}nav{display:none}.row{grid-template-columns:1fr}.num{text-align:left}.btn.ghost{margin:.75rem 0 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.draw{stroke-dashoffset:0}.open .lid.t{transform:translateY(-230px)}.open .lid.b{transform:translateY(230px)}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header>
+<a class="logo" href="#top"><i></i>HALCYON OPTICS</a>
+<nav><a href="#augments">Augments</a><a href="#join">Get fitted</a></nav>
+</header>
+<main id="top">
+<section class="hero">
+<div>
+<h1 class="glitch" data-text="Your eye, upgraded.">Your eye, upgraded.</h1>
+<p class="lede">Halcyon replaces failing vision with a neural-linked optic that sees in the dark, zooms 40× and follows your gaze in real time. Move your cursor and watch it look back.</p>
+<a class="btn" href="#join">Book a fitting</a><a class="btn ghost" href="#augments">See what it does</a>
+<div class="term" id="term" aria-live="off"></div>
+</div>
+<div class="stage" id="stage">
+<svg viewBox="0 0 600 400" role="img" aria-label="An animated mechanical eye that follows the cursor">
+<defs><clipPath id="al"><path d="M30 200 Q300 20 570 200 Q300 380 30 200Z"/></clipPath>
+<radialGradient id="gl"><stop offset="0" stop-color="#5ce1e6" stop-opacity=".5"/><stop offset="1" stop-color="#5ce1e6" stop-opacity="0"/></radialGradient></defs>
+<path class="draw" d="M30 200 Q300 20 570 200 Q300 380 30 200Z" fill="none" stroke="#ff8a3d" stroke-width="4"/>
+<g clip-path="url(#al)">
+<rect width="600" height="400" fill="#0d151d"/>
+<g stroke="#ff8a3d" stroke-width="2" opacity=".6"><path d="M40 200H150M450 200H560M80 160H170M430 240H520"/><circle cx="40" cy="200" r="5" fill="#ff8a3d"/><circle cx="560" cy="200" r="5" fill="#ff8a3d"/></g>
+<g id="look">
+<circle cx="300" cy="200" r="150" fill="url(#gl)"/>
+<circle class="ring r1" cx="300" cy="200" r="118" fill="none" stroke="#5ce1e6" stroke-width="3" stroke-dasharray="6 10"/>
+<circle class="ring r2" cx="300" cy="200" r="94" fill="none" stroke="#ff8a3d" stroke-width="2" stroke-dasharray="30 12"/>
+<circle cx="300" cy="200" r="70" fill="#102631" stroke="#5ce1e6" stroke-width="2"/>
+<circle class="ring r3" cx="300" cy="200" r="52" fill="none" stroke="#5ce1e6" stroke-width="3" stroke-dasharray="40 90"/>
+<path d="M300 78V118M300 282V322M178 200H218M382 200H422" stroke="#5ce1e6" stroke-width="3"/>
+<circle class="pupil" cx="300" cy="200" r="28" fill="#5ce1e6"/><circle cx="300" cy="200" r="12" fill="#06222a"/><circle cx="288" cy="188" r="5" fill="#fff"/>
+</g>
+<rect class="scan" x="40" y="200" width="520" height="3" fill="#5ce1e6" opacity=".45"/>
+<rect class="lid t" x="0" y="-20" width="600" height="220" fill="#080d13"/>
+<rect class="lid b" x="0" y="200" width="600" height="220" fill="#080d13"/>
+</g>
+</svg>
+<span class="tick t1" id="t1">ZOOM 1.0×</span><span class="tick t2">NEURAL LINK STABLE</span>
+</div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" id="augments"><div class="wrap">
+<h2 class="rv">What changes when you wear it</h2>
+<div class="aug">
+<div class="row rv"><h3>Night sight</h3><p>Thermal and low-light imaging switch on by themselves when the room goes dark.</p><div class="num"><span data-to="0.01" data-dec="2">0</span> lux</div></div>
+<div class="row rv"><h3>Zoom</h3><p>Focus on a street sign across the road, then snap back to normal sight in a blink.</p><div class="num"><span data-to="40" data-dec="0">0</span>× optical</div></div>
+<div class="row rv"><h3>Overlay</h3><p>Directions, names and translations appear in your line of sight, and nowhere else.</p><div class="num"><span data-to="12" data-dec="0">0</span> ms lag</div></div>
+<div class="row rv"><h3>Memory</h3><p>Replay the last 30 seconds of what you saw. Stored on the implant, never in the cloud.</p><div class="num"><span data-to="30" data-dec="0">0</span> s buffer</div></div>
+</div>
+</div></section>
+
+<section class="band cta rv" id="join">
+<h2>Book your fitting</h2>
+<p>A 40-minute scan maps your optic nerve. Most people go home the same day.</p>
+<a class="btn" href="mailto:hello@example.com">Book a fitting</a>
+</section>
+</main>
+<footer>Halcyon Optics is a fictional brand made for the Techfest web development task.</footer>
+
+<script>
+(function(){
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.getElementById('stage').classList.add('open');
+// marquee
+var words=['NIGHT SIGHT','40× ZOOM','LIVE OVERLAY','30 S MEMORY','NEURAL LINK'],h='';
+for(var i=0;i<8;i++)words.forEach(function(w){h+=w+'<b>◆</b>'});
+document.getElementById('mq').innerHTML=h;
+// terminal typing
+var lines=['> boot optic.core ... ok','> neural link ... stable','> night mode ... armed','> latency ... 12 ms'],term=document.getElementById('term'),li=0,ci=0,out='';
+function type(){if(li>=lines.length)return;var L=lines[li];if(still){term.textContent=lines.join('\n');term.style.whiteSpace='pre';return}
+ ci++;term.style.whiteSpace='pre';term.textContent=out+L.slice(0,ci);
+ if(ci>=L.length){out+=L+'\n';li++;ci=0;setTimeout(type,350)}else setTimeout(type,35)}
+setTimeout(type,1400);
+// eye tracking
+var look=document.getElementById('look'),t1=document.getElementById('t1'),tx=0,ty=0,cx=0,cy=0;
+addEventListener('pointermove',function(e){var r=document.getElementById('stage').getBoundingClientRect();
+ var dx=(e.clientX-(r.left+r.width/2))/innerWidth,dy=(e.clientY-(r.top+r.height/2))/innerHeight;
+ tx=Math.max(-1,Math.min(1,dx*3))*42;ty=Math.max(-1,Math.min(1,dy*3))*24;
+ t1.textContent='ZOOM '+(1+Math.hypot(dx,dy)*30).toFixed(1)+'×'});
+(function loop(){cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;look.setAttribute('transform','translate('+cx.toFixed(1)+' '+cy.toFixed(1)+')');requestAnimationFrame(loop)})();
+// scroll reveal + counters
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');
+ e.target.querySelectorAll('[data-to]').forEach(count);io.unobserve(e.target)})},{threshold:.25});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*.08+'s';io.observe(el)});
+function count(el){var to=+el.dataset.to,d=+el.dataset.dec,t0=performance.now();
+ if(still){el.textContent=to.toFixed(d);return}
+ (function f(n){var p=Math.min(1,(n-t0)/1400);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(f)})(t0)}
+// circuit background
+var c=document.getElementById('bg'),x=c.getContext('2d'),W,H,G=56,paths=[],pulses=[];
+function build(){W=c.width=innerWidth;H=c.height=innerHeight;paths=[];pulses=[];
+ for(var i=0;i<Math.round(W/60);i++){var px=Math.floor(Math.random()*W/G)*G,py=Math.floor(Math.random()*H/G)*G,pts=[[px,py]],hor=Math.random()<.5;
+  for(var s=0;s<9;s++){var dir=Math.random()<.5?-1:1;if(hor)px+=dir*G;else py+=dir*G;pts.push([px,py]);if(Math.random()<.5)hor=!hor}
+  paths.push(pts);pulses.push({p:pts,d:Math.random()*G*8,v:.6+Math.random()*1.2})}}
+function draw(){x.clearRect(0,0,W,H);x.lineWidth=1.5;
+ paths.forEach(function(p){x.strokeStyle='rgba(255,138,61,.16)';x.beginPath();p.forEach(function(q,i){i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.stroke();
+  x.fillStyle='rgba(255,138,61,.3)';x.fillRect(p[0][0]-3,p[0][1]-3,6,6);var e=p[p.length-1];x.fillRect(e[0]-3,e[1]-3,6,6)});
+ pulses.forEach(function(u){u.d+=still?0:u.v;var L=(u.p.length-1)*G;if(u.d>L)u.d=0;var i=Math.min(u.p.length-2,Math.floor(u.d/G)),f=(u.d-i*G)/G,a=u.p[i],b=u.p[i+1];
+  var X=a[0]+(b[0]-a[0])*f,Y=a[1]+(b[1]-a[1])*f;x.shadowColor='#5ce1e6';x.shadowBlur=14;x.fillStyle='#5ce1e6';x.beginPath();x.arc(X,Y,2.6,0,6.3);x.fill();x.shadowBlur=0});
+ if(!still)requestAnimationFrame(draw)}
+build();draw();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();if(still)draw()},200)});
+})();
+</script>
+</body>
+</html>
